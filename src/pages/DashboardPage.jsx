@@ -12,8 +12,11 @@ import { clearLead } from '../services/apiService';
 import { PHONE_NUMBERS } from '../config/cognitoPools';
 
 export default function DashboardPage() {
-  const { user, poolConfig, idToken, apiBaseUrl, logout } = useAuth();
+  const { user, poolConfig, apiBaseUrl, logout, getValidAccessToken } = useAuth();
 
+  const [numbers, setNumbers] = useState(
+    PHONE_NUMBERS.map((item) => ({ ...item, clearCount: 0 })),
+  );
   const [selectedNumber, setSelectedNumber] = useState(null);
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
@@ -26,13 +29,35 @@ export default function DashboardPage() {
     setResult(null);
 
     try {
-      const response = await clearLead(apiBaseUrl, idToken, selectedNumber.value);
+      const bearerToken = await getValidAccessToken();
+      const response = await clearLead(
+        apiBaseUrl,
+        bearerToken,
+        selectedNumber.value
+      );
       const message =
         response?.message ??
         `Lead for ${selectedNumber.label} was successfully cleared.`;
+      setNumbers((prevNumbers) => {
+        const nextNumbers = prevNumbers.map((row) => (
+          row.value === selectedNumber.value
+            ? { ...row, clearCount: (row.clearCount ?? 0) + 1 }
+            : row
+        ));
+
+        const updatedSelected = nextNumbers.find((row) => row.value === selectedNumber.value);
+        if (updatedSelected) {
+          setSelectedNumber(updatedSelected);
+        }
+
+        return nextNumbers;
+      });
       setResult(message);
       setResultType('success');
     } catch (err) {
+      if (err?.message?.toLowerCase().includes('sign in again')) {
+        logout();
+      }
       setResult(err.message ?? 'An unexpected error occurred.');
       setResultType('error');
     } finally {
@@ -40,11 +65,14 @@ export default function DashboardPage() {
     }
   };
 
-  const statusBodyTemplate = (rowData) => {
-    const isSelected = selectedNumber?.value === rowData.value;
-    return isSelected ? (
-      <Tag value="Selected" severity="info" icon="pi pi-check" />
-    ) : null;
+  const clearCountBodyTemplate = (rowData) => {
+    const count = rowData.clearCount ?? 0;
+    return (
+      <Tag
+        value={String(count)}
+        severity={count > 0 ? 'success' : 'secondary'}
+      />
+    );
   };
 
   const leftContents = (
@@ -94,7 +122,7 @@ export default function DashboardPage() {
           </p>
 
           <DataTable
-            value={PHONE_NUMBERS}
+            value={numbers}
             selectionMode="single"
             selection={selectedNumber}
             onSelectionChange={(e) => {
@@ -108,7 +136,7 @@ export default function DashboardPage() {
           >
             <Column field="label" header="Phone Number" />
             <Column field="value" header="Number (Raw)" />
-            <Column body={statusBodyTemplate} header="Status" style={{ width: '8rem' }} />
+            <Column body={clearCountBodyTemplate} header="Clear Count" style={{ width: '8rem' }} />
           </DataTable>
 
           <div className="action-area">

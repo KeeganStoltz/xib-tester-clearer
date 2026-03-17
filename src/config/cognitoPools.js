@@ -5,26 +5,19 @@
  */
 export const COGNITO_POOLS = [
   {
-    label: 'Development',
-    value: 'dev',
-    userPoolId: 'us-east-1_DEV000001',
-    clientId: 'dev_client_id_placeholder',
-    apiBaseUrl: 'https://api.dev.example.com',
+    label: 'Blueoaks - Development',
+    value: 'bos-dev',
+    userPoolId: 'af-south-1_hCqeNCPW8',
+    clientId: '63jpk0r628o48463rqrdltcm2',
+    apiBaseUrl: 'https://switch.apps.xivaas.com/dev/v2/xiva/api/xm-switch/report/generate/1576926f4bfw34g4ngvwrdg3?pid=9ivolzdvc1jlgy6752b2a91e&auth_type=cognito',
   },
   {
-    label: 'Staging',
-    value: 'staging',
-    userPoolId: 'us-east-1_STG000002',
-    clientId: 'staging_client_id_placeholder',
-    apiBaseUrl: 'https://api.staging.example.com',
-  },
-  {
-    label: 'Production',
-    value: 'prod',
-    userPoolId: 'us-east-1_PRD000003',
-    clientId: 'prod_client_id_placeholder',
-    apiBaseUrl: 'https://api.prod.example.com',
-  },
+    label: 'EzDebt - Production',
+    value: 'ezdebt-prod',
+    userPoolId: 'af-south-1_L43H5R6xp',
+    clientId: '67li9q38v34b8contapgll8lsi',
+    apiBaseUrl: 'https://switch.apps.xivaas.com/prod/v2/xiva/api/xm-switch/report/ezdebt/1dbp2dzo2tyojc69944e0aae?pid=9ivolzdvc1jlgy6752b2a91e&auth_type=cognito',
+  }
 ];
 
 /**
@@ -32,14 +25,9 @@ export const COGNITO_POOLS = [
  * Each number represents a lead that can be cleared via the API.
  */
 export const PHONE_NUMBERS = [
-  { label: '(555) 100-0001', value: '5551000001' },
-  { label: '(555) 100-0002', value: '5551000002' },
-  { label: '(555) 100-0003', value: '5551000003' },
-  { label: '(555) 100-0004', value: '5551000004' },
-  { label: '(555) 100-0005', value: '5551000005' },
-  { label: '(555) 100-0006', value: '5551000006' },
-  { label: '(555) 100-0007', value: '5551000007' },
-  { label: '(555) 100-0008', value: '5551000008' },
-  { label: '(555) 100-0009', value: '5551000009' },
-  { label: '(555) 100-0010', value: '5551000010' },
+  { label: 'Tariq Harris', value: '27763015009' },
+  { label: 'Keegan Stoltz', value: '27733213857' },
+  { label: 'Mariam Badat', value: '27651253317' },
+  { label: 'Julian Quenet', value: '27813536004' },
+  { label: 'Adam Soloman', value: '27712937580' }
 ];

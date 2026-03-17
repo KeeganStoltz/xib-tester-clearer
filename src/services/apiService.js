@@ -7,20 +7,21 @@
  * Clears the lead associated with the given phone number.
  *
  * @param {string} apiBaseUrl - The base URL for the current environment.
- * @param {string} idToken    - The Cognito ID JWT token.
- * @param {string} phoneNumber - The phone number whose lead should be cleared.
+ * @param {string} bearerToken - The Cognito JWT token to send as Bearer auth.
+ * @param {string} phone - The phone number whose lead should be cleared.
+ * @param {string} type - Backend operation type required by the endpoint.
  * @returns {Promise<object>} The API response body.
  */
-export async function clearLead(apiBaseUrl, idToken, phoneNumber) {
-  const url = `${apiBaseUrl}/leads/clear`;
+export async function clearLead(apiBaseUrl, bearerToken, phone, type = 'clearMe') {
+  const url = `${apiBaseUrl}`;
 
   const response = await fetch(url, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${idToken}`,
+      Authorization: `Bearer ${bearerToken}`,
     },
-    body: JSON.stringify({ phoneNumber }),
+    body: JSON.stringify({ type, cellNumber: phone }),
   });
 
   let data;
